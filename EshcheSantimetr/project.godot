@@ -2,14 +2,23 @@ config_version=5
 
 [application]
 config/name="Ещё сантиметр"
-run/main_scene="res://Floor.tscn"
-config/features=PackedStringArray("4.3", "GL Compatibility")
+config/version="0.1.0"
+run/main_scene="res://scenes/multiplayer/MultiplayerTest.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+
+[autoload]
+SettingsManager="*res://autoload/SettingsManager.gd"
+NetworkManager="*res://autoload/NetworkManager.gd"
+GameManager="*res://autoload/GameManager.gd"
 
 [display]
-window/size/viewport_width=960
-window/size/viewport_height=600
+window/size/viewport_width=1200
+window/size/viewport_height=750
+window/size/window_width_override=1120
+window/size/window_height_override=700
 window/stretch/mode="canvas_items"
-window/stretch/aspect="keep"
+window/stretch/aspect="expand"
 
 [rendering]
 renderer/rendering_method="gl_compatibility"
+textures/default_filters/anisotropic_filtering_level=2
