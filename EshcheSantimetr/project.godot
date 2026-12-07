@@ -1,0 +1,15 @@
+config_version=5
+
+[application]
+config/name="Ещё сантиметр"
+run/main_scene="res://Floor.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+
+[display]
+window/size/viewport_width=960
+window/size/viewport_height=600
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
