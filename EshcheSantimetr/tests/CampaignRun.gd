@@ -115,7 +115,11 @@ func step() -> void:
 		var leaf: Node3D = world._doors[ask_index]
 		if center.z - leaf.global_position.z < 1.95:
 			var ours: bool = ask[1] == slot
-			steer(Vector3.ZERO, leaf.midpoint() if ours else own_grip)
+			var leaf_target: Vector3 = leaf.midpoint()
+			var approach := Vector3.ZERO
+			if ours and player.head.global_position.distance_to(leaf_target) > 2.15:
+				approach = (leaf_target - player.global_position).slide(Vector3.UP).normalized() * 0.30
+			steer(approach, leaf_target if ours else own_grip)
 			if ours:
 				action(&"interact")
 			return

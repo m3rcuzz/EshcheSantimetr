@@ -13,7 +13,9 @@
 | Геометрия и предметы | 1 144 позиции дивана и двух игроков по маршрутам четырёх сцен, без пересечений в проверенных позах. Отдельно проверены взгляд и дистанция при открытии двери, доводчик и раскол падающей вазы. |
 | Видеозапись | 86,15 с реального рендера Godot, 1280×720. Показаны четыре сетевые доставки, в том числе с камеры гостя. Звуковая дорожка отсутствует. |
 
-[Сервер Windows](test-results/windows-network/host.engine.log) · [клиент Windows](test-results/windows-network/client.engine.log) · [бот из Windows-сборки](test-results/windows-bot/bot-host.log) · [геометрия](test-results/world-geometry.log)
+Журналы Windows-сборки и шести процессов проверки кампании без ошибок. В последнем прогоне квартира заняла 16,53 с, чердак — 13,03 с, заказ с котом — 30,15 с. Пиковый шум у кота — 13%, к сдаче он снизился до 0%.
+
+[Сервер Windows](test-results/windows-network/host.engine.log) · [клиент Windows](test-results/windows-network/client.engine.log) · [бот из Windows-сборки](test-results/windows-bot/bot-host.log) · [геометрия](test-results/world-geometry.log) · [квартира](test-results/campaign/1-host.log) · [чердак](test-results/campaign/2-host.log) · [спящий кот](test-results/campaign/3-host.log)
 
 ## Повторение
 
