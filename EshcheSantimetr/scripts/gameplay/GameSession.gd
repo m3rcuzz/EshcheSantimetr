@@ -9,6 +9,7 @@ const CLINK_SOUND := preload("res://audio/clink.wav")
 const BUMP_SOUND := preload("res://audio/bump.wav")
 const SCARE_SOUND := preload("res://audio/scare.wav")
 const MEOW_SOUND := preload("res://audio/meow.wav")
+const CONTACT_SHADOW := preload("res://scripts/graphics/ContactShadow.gd")
 
 signal level_changed
 signal result_changed
@@ -18,6 +19,7 @@ var sofa: CarrySofa
 var players: Dictionary
 var local_player: PlayerFP
 var bot: CarryBot
+var presentation_muted := false
 var level_id := -1
 var result := 0
 var noise := 0.0
@@ -37,6 +39,7 @@ var _was_two := false
 var _ready_peers: Dictionary
 var _cargo_center := Vector3.ZERO
 var _serial := 0
+var _visual_damage := 0.0
 
 @onready var actors: Node3D = $Players
 @onready var spawner: MultiplayerSpawner = $PlayerSpawner
@@ -110,6 +113,10 @@ func _load_level(id: int) -> void:
 	sofa.transform = world.cargo_spawn
 	sofa.setup(multiplayer.is_server())
 	add_child(sofa)
+	if DisplayServer.get_name() != "headless":
+		var shade := CONTACT_SHADOW.new()
+		shade.target = sofa
+		world.add_child(shade)
 	_cargo_center = sofa.center_of_mass
 	sofa.grips_changed.connect(_send_grips)
 	sofa.impact.connect(_on_impact)
@@ -195,6 +202,7 @@ func _clear_level() -> void:
 	_remove(world)
 	sofa = null
 	world = null
+	_visual_damage = 0.0
 	level_id = -1
 	result = 0
 	noise = 0.0
@@ -246,6 +254,10 @@ func _physics_process(delta: float) -> void:
 	for player: PlayerFP in players.values():
 		var grip := sofa.grip_for(player.owner_peer_id)
 		player.set_carry_view(sofa.world_grip(grip) if grip >= 0 else null)
+		player.set_visual_tension(sofa.tension if grip >= 0 else 0.0)
+		if grip >= 0 and sofa.damage - _visual_damage >= 2.0:
+			player.react_visual(&"impact", clampf((sofa.damage - _visual_damage) / 8.0, 0.25, 1.0))
+	_visual_damage = sofa.damage
 	notice_time = maxf(0.0, notice_time - delta)
 	if not multiplayer.is_server():
 		return
@@ -378,6 +390,8 @@ func _finish(code: int) -> void:
 
 func _set_result(code: int) -> void:
 	result = code
+	for player: PlayerFP in players.values():
+		player.react_visual(&"dance" if code == 1 else &"panic")
 	if code == 1:
 		GameManager.record_delivery(level_id)
 	if code == -1:
@@ -392,13 +406,16 @@ func _set_result(code: int) -> void:
 		result_changed.emit()
 
 func _set_notice(code: int) -> void:
+	if code < 0:
+		for player: PlayerFP in players.values():
+			player.react_visual(&"stumble", 0.65)
 	notice = (SettingsManager.text_for("Сработались!", "In sync!") if code > 0
 		else SettingsManager.text_for("Ой. Всего сантиметр…", "Oops. Just an inch…"))
 	notice_time = 2.3
 	_play(CLINK_SOUND if code > 0 else BUMP_SOUND, -10.0)
 
 func _play(stream: AudioStream, volume_db: float) -> void:
-	if DisplayServer.get_name() == "headless":
+	if presentation_muted or DisplayServer.get_name() == "headless":
 		return
 	_sound.stream = stream
 	_sound.volume_db = volume_db

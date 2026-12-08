@@ -2,7 +2,7 @@ config_version=5
 
 [application]
 config/name="Ещё сантиметр"
-config/version="0.1.0"
+config/version="0.2.0"
 run/main_scene="res://scenes/multiplayer/MultiplayerTest.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 

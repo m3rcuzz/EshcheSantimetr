@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/art/FurnitureArt.gd" id="1_furniture"]
+
+[node name="FurnitureItem" type="RigidBody3D"]
+freeze = true
+script = ExtResource("1_furniture")

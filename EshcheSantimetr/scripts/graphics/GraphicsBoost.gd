@@ -29,11 +29,11 @@ static func apply(root: Node, indoor: bool = true, quality: int = 0, reduced: bo
 		sun = DirectionalLight3D.new()
 		sun.name = "SunBoost"
 		root.add_child(sun)
-	sun.rotation_degrees = Vector3(-55, -35, 0)
-	sun.light_color = Color(1.0, 0.88, 0.74)
-	sun.light_energy = 0.70 if indoor else 1.15
+	sun.rotation_degrees = Vector3(-46, -39, 0)
+	sun.light_color = Color("#ffdbad")
+	sun.light_energy = 0.82 if indoor else 1.15
 	sun.shadow_enabled = preset >= 1
-	sun.shadow_blur = 1.5
+	sun.shadow_blur = 2.0
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	sun.directional_shadow_max_distance = 23.0 if indoor else 40.0
 
@@ -44,8 +44,8 @@ static func _make_environment(indoor: bool, quality: int, advanced: bool) -> Env
 		environment.background_mode = Environment.BG_COLOR
 		environment.background_color = Color("#283c47")
 		environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-		environment.ambient_light_color = Color("#e0e9fa")
-		environment.ambient_light_energy = 0.68
+		environment.ambient_light_color = Color("#dce8f4")
+		environment.ambient_light_energy = 0.57
 		environment.ambient_light_sky_contribution = 0.0
 	else:
 		var sky_material := ProceduralSkyMaterial.new()
@@ -73,8 +73,8 @@ static func _make_environment(indoor: bool, quality: int, advanced: bool) -> Env
 	environment.fog_light_color = Color("#bac8ca")
 	environment.fog_density = 0.003
 	environment.adjustment_enabled = true
-	environment.adjustment_contrast = 1.02
-	environment.adjustment_saturation = 1.04
+	environment.adjustment_contrast = 1.045
+	environment.adjustment_saturation = 1.07
 	return environment
 
 

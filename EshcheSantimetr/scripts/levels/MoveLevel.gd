@@ -29,7 +29,7 @@ func build(id: int, selected_quality: int = 0, lightweight: bool = false) -> voi
 	_built = true
 	reduced = lightweight
 	quality = 0 if reduced else clampi(selected_quality, 0, 3)
-	_prepare_scenery()
+	_prepare_scenery(clampi(id, TEST, CAT))
 	LOOK.apply(self, true, quality, reduced)
 	match id:
 		APARTMENT:
@@ -209,8 +209,8 @@ func _workshop() -> void:
 	title_ru = "Гараж"
 	title_en = "Garage"
 	_route(3.2, Vector3(0, 0.55, -5.5), [Vector3(0, 0.6, 1.8), Vector3(0, 0.6, -2.0)])
-	_shell(10.0, 6.9, -7.55, 3.48, "wall")
-	_portal(-0.75, 0.0, 4.8, 10.0, 3.48, "wall", 0.0, 2.73)
+	_shell(10.0, 6.9, -7.55, 3.48, "wall_shop")
+	_portal(-0.75, 0.0, 4.8, 10.0, 3.48, "wall_shop", 0.0, 2.73)
 	_mark_threshold(Vector3(0, 0.016, -0.56), 4.68)
 	_sign(Vector3(0, 2.99, -0.61), Vector3.ZERO, Vector2(4.25, 0.45), "УЧЕБНЫЙ ПРОЕЗД", "TRAINING BAY")
 	_sign(Vector3(-3.59, 2.14, -0.60), Vector3.ZERO, Vector2(2.24, 0.59), "ЛКМ  Взяться\nПКМ  Отпустить", "LMB  Grab\nRMB  Release")
@@ -220,6 +220,9 @@ func _workshop() -> void:
 	_box_crate(Vector3(-3.8, 0.36, 3.91), Vector3(0.76, 0.72, 0.88))
 	_box_crate(Vector3(3.76, 0.22, 3.21), Vector3(0.48, 0.44, 0.59))
 	_box_crate(Vector3(-3.99, 0.31, -3.71), Vector3(0.78, 0.62, 0.77))
+	_prop(&"power_box", Vector3(-4.40, 1.36, -0.61))
+	_prop(&"trolley", Vector3(4.28, 0, 1.98), -0.28)
+	_prop(&"runner", Vector3(-3.63, 0.013, 1.74), PI / 2.0)
 	if not reduced:
 		_lockers(Vector3(-4.60, 1.01, 1.67), PI * 0.50)
 		_peg_rail(Vector3(4.966, 1.70, 2.27), -PI * 0.50)
@@ -262,6 +265,9 @@ func _apartment() -> void:
 	_box_crate(Vector3(4.37, 0.25, 2.76), Vector3(0.76, 0.50, 0.65))
 	_box_crate(Vector3(-3.63, 0.38, -7.13), Vector3(0.88, 0.75, 0.93))
 	_box_crate(Vector3(-4.41, 0.22, -7.86), Vector3(0.54, 0.43, 0.57))
+	_prop(&"kitchen", Vector3(4.97, 0, 4.35), -PI / 2.0)
+	_prop(&"runner", Vector3(-3.61, 0.012, 5.57), PI / 2.0)
+	_prop(&"plant", Vector3(4.54, 0, -5.72), -0.4)
 	if reduced:
 		return
 	_window(Vector3(5.365, 1.90, 6.78), -PI / 2, false)
@@ -271,12 +277,7 @@ func _apartment() -> void:
 	_picture(Vector3(-5.372, 1.85, -3.74), PI / 2.0, 1)
 	_peg_rail(Vector3(-4.22, 1.60, 1.53), 0.0)
 	_peg_rail(Vector3(5.365, 1.54, 2.76), -PI / 2.0)
-	_box(self, Vector3(-2.87, 0.011, 5.55), Vector3(3.12, 0.017, 1.56), "towel", true)
-	var clock := SOURCE_ART.oval(self, Vector3(4.48, 2.24, 1.504), Vector3(0.49, 0.49, 0.09), "#685047")
-	SOURCE_ART.oval(clock, Vector3(0, 0, 0.32), Vector3(0.82, 0.82, 0.39), "#ffe19c")
-	for angle in [0.32, -0.92]:
-		var hand := SOURCE_ART.box(clock, Vector3(0, 0.10, 0.529), Vector3(0.055, 0.2, 0.05), "#354d58")
-		hand.rotation.z = angle
+	_prop(&"clock", Vector3(4.48, 1.99, 1.504))
 
 
 func _attic() -> void:
@@ -328,6 +329,9 @@ func _attic() -> void:
 	_box_crate(Vector3(3.70, upper + 0.34, -6.29), Vector3(0.91, 0.68, 0.87))
 	_box_crate(Vector3(-3.67, upper + 0.31, -5.90), Vector3(0.92, 0.62, 0.85))
 	_box_crate(Vector3(-4.35, 0.27, 3.17), Vector3(0.74, 0.54, 0.65))
+	_prop(&"trolley", Vector3(-3.97, upper, -9.49), .30)
+	_prop(&"power_box", Vector3(4.07, .96, 7.57), PI)
+	_prop(&"runner", Vector3(3.76, upper + .011, -9.18), 0.0, 1)
 	_vase(Vector3(3.62, upper + 0.855, -6.29), false, "clay")
 	_vase(Vector3(-3.56, upper + 0.80, -5.88))
 	_light(Vector3(0.71, 2.58, 4.9), Color("#ffe4aa"), 0.97, 6.0)
@@ -358,6 +362,9 @@ func _cat_room() -> void:
 	_vase(Vector3(3.50, 0.18, -0.75), false)
 	_vase(Vector3(3.89, 0.18, -0.94), false)
 	_box_crate(Vector3(4.32, 0.27, -6.83), Vector3(0.71, 0.54, 0.63))
+	_prop(&"plant", Vector3(4.25, 0, -3.46), -.28, 2)
+	_prop(&"clock", Vector3(2.92, 2.05, -5.17), PI)
+	_prop(&"banana", Vector3(4.08, .015, 2.27), .62)
 	_light(Vector3(0.20, 3.05, 5.63), Color("#ffdaa5"), 0.84, 5.8)
 	_light(Vector3(2.85, 2.74, -2.01), Color("#a6c8f2"), 0.86, 6.3, false)
 	_light(Vector3(-1.63, 3.05, -7.82), Color("#e5cdaa"), 0.92, 6.7)

@@ -63,6 +63,8 @@ var _network_pitch := 0.0
 var _network_seen := false
 var _network_floor := true
 var _visual_velocity := Vector3.ZERO
+var _visual_peak_speed := 0.0
+var _visual_impact_cooldown := 0.0
 
 
 func configure(peer_id: int, slot: int, automated: bool = false) -> void:
@@ -120,6 +122,14 @@ func looking_direction() -> Vector3:
 
 func set_carry_view(target: Variant) -> void:
 	_carry_target = target
+
+
+func react_visual(action: StringName, strength: float = 1.0, side: float = 1.0) -> void:
+	_model.react(action, strength, side)
+
+
+func set_visual_tension(value: float) -> void:
+	_model.set_carry_tension(value)
 
 
 func set_automation(axis: Vector2, look_target: Vector3, raised: bool = false,
@@ -183,9 +193,18 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
-	var on_floor := is_on_floor() if multiplayer.is_server() else _network_floor
-	var current_velocity := velocity if multiplayer.is_server() else _visual_velocity
+	var authority := multiplayer.is_server()
+	var on_floor := is_on_floor() if authority else _network_floor
+	var current_velocity := velocity if authority else _visual_velocity
 	var planar_speed := Vector2(current_velocity.x, current_velocity.z).length()
+	_visual_peak_speed = maxf(planar_speed, _visual_peak_speed - delta * 8.0)
+	_visual_impact_cooldown = maxf(0.0, _visual_impact_cooldown - delta)
+	if (authority and on_floor and _visual_peak_speed > 2.45 and planar_speed < 1.16
+			and input_axis.length_squared() > 0.31 and _visual_impact_cooldown == 0.0):
+		var contact := get_last_slide_collision()
+		if contact != null and absf(contact.get_normal().y) < 0.35:
+			_visual_impact_cooldown = 0.79
+			react_visual(&"impact", clampf(_visual_peak_speed / 5.2, 0.40, 1.0))
 	_model.pose(planar_speed, head.rotation.x, _is_crouched, on_floor,
 			current_velocity.y, _carry_target, delta)
 

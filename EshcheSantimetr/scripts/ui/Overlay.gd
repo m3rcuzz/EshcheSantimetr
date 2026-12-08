@@ -283,7 +283,8 @@ func _about(content: VBoxContainer) -> void:
 	_title(content, _t("Ещё сантиметр", "Just One More Inch"))
 	_label(content, _t("Кооперативная игра для двух грузчиков. Возьмитесь за разные края дивана и донесите его до размеченной зоны.",
 		"A co-op game for two movers. Take opposite ends of the sofa and set it down in the marked delivery area."), 21, PAPER)
-	_label(content, _t("Сетевая сборка 0.1.0", "Co-op build 0.1.0"), 16, GOLD)
+	var version: String = ProjectSettings.get_setting("application/config/version", "")
+	_label(content, _t("Сетевая сборка %s", "Co-op build %s") % version, 16, GOLD)
 	_back(content, "main")
 
 func _pause(content: VBoxContainer) -> void:

@@ -1,0 +1,121 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/art/FurnitureItem.tscn" id="1_item"]
+
+[sub_resource type="Environment" id="Environment_workshop"]
+background_mode = 1
+background_color = Color(0.13, 0.175, 0.18, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.88, 0.92, 0.92, 1)
+ambient_light_energy = 0.65
+
+[sub_resource type="StandardMaterial3D" id="Material_concrete"]
+albedo_color = Color(0.51, 0.48, 0.40, 1)
+roughness = 0.98
+
+[sub_resource type="BoxMesh" id="Mesh_floor"]
+material = SubResource("Material_concrete")
+size = Vector3(15, 0.2, 11)
+
+[sub_resource type="BoxShape3D" id="Shape_floor"]
+size = Vector3(15, 0.2, 11)
+
+[sub_resource type="BoxMesh" id="Mesh_backdrop"]
+material = SubResource("Material_concrete")
+size = Vector3(22, 0.05, 17)
+
+[node name="FurnitureShowcase" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_workshop")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.88, -0.55, 0)
+light_color = Color(1, 0.89, 0.74, 1)
+light_energy = 1.21
+shadow_enabled = true
+
+[node name="FillLight" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.43, 2.4, 0)
+light_color = Color(0.69, 0.82, 0.92, 1)
+light_energy = 0.51
+
+[node name="CatalogCamera" type="Camera3D" parent="."]
+position = Vector3(7.5, 10.1, 14)
+rotation = Vector3(-0.546, 0.492, 0)
+projection = 1
+current = true
+size = 10.6
+
+[node name="Concrete" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.1, 0)
+
+[node name="Slab" type="MeshInstance3D" parent="Concrete"]
+mesh = SubResource("Mesh_floor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Concrete"]
+shape = SubResource("Shape_floor")
+
+[node name="StudioSweep" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.23, 0)
+mesh = SubResource("Mesh_backdrop")
+
+[node name="RowanSofa" parent="." instance=ExtResource("1_item")]
+position = Vector3(-4.37, 0.432, 2.91)
+rotation = Vector3(0, -0.13, 0)
+item_id = "sofa"
+
+[node name="FirSofa" parent="." instance=ExtResource("1_item")]
+position = Vector3(-1.43, 0.432, 2.91)
+rotation = Vector3(0, -0.13, 0)
+item_id = "sofa_fir"
+
+[node name="CurrantSofa" parent="." instance=ExtResource("1_item")]
+position = Vector3(1.51, 0.432, 2.91)
+rotation = Vector3(0, -0.13, 0)
+item_id = "sofa_berry"
+
+[node name="BackstageArmchair" parent="." instance=ExtResource("1_item")]
+position = Vector3(4.40, 0.495, 2.83)
+rotation = Vector3(0, -0.20, 0)
+item_id = "armchair"
+
+[node name="MezzanineWardrobe" parent="." instance=ExtResource("1_item")]
+position = Vector3(-4.37, 1.06, 0)
+rotation = Vector3(0, -0.13, 0)
+item_id = "wardrobe"
+
+[node name="HalfAsleepBed" parent="." instance=ExtResource("1_item")]
+position = Vector3(-1.43, 0.56, 0)
+rotation = Vector3(0, 0.24, 0)
+item_id = "bed"
+
+[node name="FjordFridge" parent="." instance=ExtResource("1_item")]
+position = Vector3(1.51, 0.985, 0)
+rotation = Vector3(0, -0.18, 0)
+item_id = "fridge"
+
+[node name="SurfWasher" parent="." instance=ExtResource("1_item")]
+position = Vector3(4.40, 0.48, 0)
+rotation = Vector3(0, -0.11, 0)
+item_id = "washer"
+
+[node name="DinnerTable" parent="." instance=ExtResource("1_item")]
+position = Vector3(-4.37, 0.4, -2.91)
+rotation = Vector3(0, -0.13, 0)
+item_id = "table"
+
+[node name="EveningTelevision" parent="." instance=ExtResource("1_item")]
+position = Vector3(-1.43, 0.375, -2.91)
+rotation = Vector3(0, -0.13, 0)
+item_id = "tv"
+
+[node name="RehearsalPiano" parent="." instance=ExtResource("1_item")]
+position = Vector3(1.51, 0.685, -2.91)
+rotation = Vector3(0, -0.14, 0)
+item_id = "piano"
+
+[node name="CeilingHighSamovar" parent="." instance=ExtResource("1_item")]
+position = Vector3(4.40, 1.125, -2.91)
+rotation = Vector3(0, -0.19, 0)
+item_id = "samovar"
